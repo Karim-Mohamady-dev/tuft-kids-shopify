@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-cream: #fff8ec;
+  --color-creamdark: #fbeed3;
+  --color-ink: #3d3a36;
+  --color-soft: #8a7f74;
+  --color-sky: #a8c8e8;
+  --color-skydeep: #6ea3d4;
+  --color-butter: #f6d365;
+  --color-rose: #f4b8c1;
+  --color-mint: #a8dcc0;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: #fff8ec; color: #3d3a36; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, span, dd { text-wrap: pretty; }
+
+@keyframes fade-up {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+@keyframes pop-in {
+  0% { transform: scale(0.92); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes slide-in {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.fade-up { animation: fade-up 0.5s ease both; }
+.float-soft { animation: float-soft 5s ease-in-out infinite; }
+.pop-in { animation: pop-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.slide-in { animation: slide-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .float-soft { animation: none; }
+}
